@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  meet-recorder:
+    build: .
+    environment:
+      - MEET_LINK=${MEET_LINK}
+      - BOT_NAME=${BOT_NAME:-Recorder Bot}
+      - RECORDINGS_DIR=/recordings
+    volumes:
+      - ./recordings:/recordings
+    shm_size: '2gb'
